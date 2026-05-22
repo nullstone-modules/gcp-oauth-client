@@ -1,0 +1,19 @@
+org_name: nullstone
+name: gcp-oauth-client
+friendly_name: OAuth Client
+description: Creates an OAuth client ID in Google Cloud
+category: capability
+subcategory: datastores
+provider_types:
+    - gcp
+platform: oauth
+subplatform: ""
+type: ""
+appCategories:
+    - container
+    - serverless
+    - server
+is_public: true
+tool_name: opentofu
+include: []
+source_url: https://github.com/nullstone-modules/gcp-oauth-client
