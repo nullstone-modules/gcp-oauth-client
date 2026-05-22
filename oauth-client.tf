@@ -31,7 +31,7 @@ resource "google_iam_oauth_client" "this" {
   client_type     = local.client_type
 
   allowed_grant_types   = ["AUTHORIZATION_CODE_GRANT", "REFRESH_TOKEN_GRANT"]
-  allowed_redirect_uris = var.redirect_uris
+  allowed_redirect_uris = local.redirect_uris
   allowed_scopes        = var.scopes
 }
 

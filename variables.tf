@@ -36,9 +36,16 @@ EOF
 }
 
 variable "redirect_uris" {
-  description = "List of URIs that are allowed to redirect back when the authorization process is completed."
-  type        = list(string)
-  default     = []
+  description = <<EOF
+List of URIs that are allowed to redirect back when the authorization process is completed.
+
+Each value supports interpolation of the following Nullstone tokens:
+`{{ NULLSTONE_STACK }}`, `{{ NULLSTONE_ENV }}`, `{{ NULLSTONE_APP }}`, `{{ NULLSTONE_BLOCK }}`.
+For example: "https://{{ NULLSTONE_APP }}-{{ NULLSTONE_ENV }}.example.com/callback".
+EOF
+
+  type    = list(string)
+  default = []
 }
 
 variable "scopes" {

@@ -38,8 +38,26 @@ created and `OAUTH_CLIENT_SECRET` is emitted as a single space (`" "`).
 | Variable        | Type           | Default                          | Description                                                                 |
 |-----------------|----------------|----------------------------------|-----------------------------------------------------------------------------|
 | `type`          | `string`       | `"Web application"`              | OAuth application type (see table above).                                   |
-| `redirect_uris` | `list(string)` | `[]`                             | URIs allowed to redirect back when the authorization process completes.     |
+| `redirect_uris` | `list(string)` | `[]`                             | URIs allowed to redirect back when the authorization process completes. Supports interpolation (see below). |
 | `scopes`        | `list(string)` | `["openid", "email", "profile"]` | Scopes the OAuth client is allowed to request.                              |
+
+## Redirect URI interpolation
+
+Each entry in `redirect_uris` supports the following Nullstone interpolation tokens,
+which are resolved at apply time from the workspace context:
+
+| Token              | Resolves to        |
+|--------------------|--------------------|
+| `{{ NULLSTONE_STACK }}` | Stack name    |
+| `{{ NULLSTONE_ENV }}`   | Environment name |
+| `{{ NULLSTONE_APP }}`   | App (block) name |
+| `{{ NULLSTONE_BLOCK }}` | App (block) name |
+
+Example:
+
+```hcl
+redirect_uris = ["https://{{ NULLSTONE_APP }}-{{ NULLSTONE_ENV }}.example.com/callback"]
+```
 
 ## Injected environment variables
 
